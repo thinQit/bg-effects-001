@@ -2,43 +2,35 @@ export const dynamic = 'force-dynamic';
 
 import { AnimatedContent } from "@/components/ui/effects/animated-content";
 import ReactBitsHeroAurora from "@/components/ReactBitsHeroAurora";
-import SectionContainer from "@/components/SectionContainer";
+import Section from "@/components/Section";
 import ParallaxFeatureSection from "@/components/ParallaxFeatureSection";
 import CTABanner from "@/components/CTABanner";
 
 export default function PrivateDiningPage() {
   return (
-    <main className="bg-background text-foreground">
-      <section className="relative min-h-[80vh] overflow-hidden">
-        <div className="absolute inset-0 z-0">
-          <ReactBitsHeroAurora
-            headline="Private Dining"
-            subheadline="Celebrate with a tailored menu, dedicated service, and a room that glows."
-            primaryCta={{ label: "Inquire Now", href: "/contact" }}
-            secondaryCta={{ label: "Call (212) 555-0198", href: "tel:+12125550198" }}
-            imageSrc="https://res.cloudinary.com/dwc294mzm/image/upload/c_fill,w_1920,h_1080,g_auto,q_auto:best,f_auto/v1771577084/site-images/restaurant/10918168.jpg"
-          />
-        </div>
-      </section>
+    <div className="bg-background text-foreground">
+      <AnimatedContent className="animate-fade-in-up">
+        <ReactBitsHeroAurora />
+      </AnimatedContent>
 
-      <AnimatedContent>
-        <SectionContainer className="py-20 md:py-28 bg-muted animate-fade-in-up">
+      <AnimatedContent className="animate-fade-in-up">
+        <Section className="py-20 md:py-28 bg-muted border-b border-border">
           <ParallaxFeatureSection />
-        </SectionContainer>
+        </Section>
       </AnimatedContent>
 
-      <AnimatedContent>
-        <SectionContainer className="py-20 md:py-28 bg-background animate-fade-in-up">
+      <AnimatedContent className="animate-fade-in-up">
+        <Section className="py-20 md:py-28 bg-background">
           <CTABanner
-            headline="Tell us what you’re celebrating."
-            description="We’ll propose a menu and timing within 24 hours."
-            ctaLabel="Contact Events"
-            ctaHref="/contact"
-            secondaryCtaLabel="Email events@osterianotte.com"
-            secondaryCtaHref="mailto:events@osterianotte.com"
+            headline="Tell us about your night."
+            description="Date, guest count, and any dietary needs—we’ll craft a proposal within 48 hours."
+            ctaLabel="Start an Inquiry"
+            ctaHref="/contact?topic=Private%20Dining"
+            secondaryCtaLabel="Email hello@osterianotte.com"
+            secondaryCtaHref="mailto:hello@osterianotte.com"
           />
-        </SectionContainer>
+        </Section>
       </AnimatedContent>
-    </main>
+    </div>
   );
 }

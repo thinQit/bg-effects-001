@@ -1,2 +1,7 @@
 "use client";
-export function BlurText(props: any) { return <div {...props}>{props.children}</div>; }
+import * as React from "react";
+
+export function BlurText({ children, className, ...props }: any) {
+  return React.createElement("div", { className: className, ...props }, children);
+}
+

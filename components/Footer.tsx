@@ -1,49 +1,101 @@
 'use client'
 
-import Link from 'next/link'
-import AnimatedContent from '@/components/ui/effects/animated-content'
-import GrainOverlay from '@/components/GrainOverlay'
-import CtaButton from '@/components/CtaButton'
+import Link from 'next/link';
+import { cn } from '@/lib/utils';
 
+interface FooterColumn {
+  title: string;
+  links: { label: string; href: string }[];
+}
 interface FooterProps {
-  restaurantName?: string
+  brand: string;
+  description: string;
+  columns: FooterColumn[];
+  copyright: string;
 }
 
-export default function Footer({ restaurantName = 'Osteria Notte' }: Partial<FooterProps>) {
+export default function Footer({
+  brand = 'Osteria Notte',
+  description = 'Premium Italian dining in a candlelit room—crafted for nights worth remembering.',
+  columns = [
+    {
+      title: "Navigate",
+      links: [
+        { label: "Menu", href: "/menu" },
+        { label: "Reservations", href: "/reservations" },
+        { label: "About", href: "/about" },
+        { label: "Gallery", href: "/gallery" },
+      ],
+    },
+    {
+      title: "Visit",
+      links: [
+        { label: "128 W 21st St, New York, NY 10011", href: "/contact" },
+        { label: "(212) 555-0198", href: "tel:+12125550198" },
+        { label: "hello@osterianotte.com", href: "mailto:hello@osterianotte.com" },
+      ],
+    },
+    {
+      title: "Social",
+      links: [
+        { label: "Instagram", href: "https://instagram.com/osterianotte" },
+        { label: "Facebook", href: "https://facebook.com/osterianotte" },
+      ],
+    },
+  ],
+  copyright = "© 2026 Osteria Notte. All rights reserved.",
+}: FooterProps) {
   return (
-    <AnimatedContent distance={40} direction="vertical" reverse={false} duration={0.8}>
-      <footer className="relative overflow-hidden bg-[#09090b] text-[#fafafa]">
-        <GrainOverlay opacity={0.08} />
-        <div className="mx-auto grid max-w-7xl gap-10 px-4 py-16 md:grid-cols-3 md:px-6">
-          <div>
-            <h3 className="font-serif text-2xl text-[#DDA15E]">{restaurantName}</h3>
-            <p className="mt-4 text-sm text-[#fafafa]/80">
-              245 Via della Luna, Arts District, New York, NY 10013
-            </p>
-            <p className="mt-2 text-sm text-[#fafafa]/80">+1 (212) 555-0146</p>
+    <footer className="mt-20 bg-background border-t border-border relative z-10">
+      {/* Gold Divider */}
+      <div className="h-1 w-full bg-gradient-to-r from-accent/0 via-accent/50 to-accent/0" />
+      <div className="container max-w-7xl mx-auto px-4">
+        <div className="py-14 flex flex-col md:flex-row md:items-start md:justify-between gap-12 md:gap-16">
+          <div className="md:max-w-xs">
+            <Link
+              href="/"
+              className="font-serif text-2xl font-bold text-accent tracking-wide hover:underline"
+              aria-label={brand}
+            >
+              {brand}
+            </Link>
+            <p className="mt-4 text-muted-foreground text-base">{description}</p>
           </div>
-
-          <div>
-            <h4 className="font-serif text-xl">Hours</h4>
-            <ul className="mt-4 space-y-2 text-sm text-[#fafafa]/80">
-              <li>Mon - Thu: 5:00 PM - 10:00 PM</li>
-              <li>Fri - Sat: 5:00 PM - 11:30 PM</li>
-              <li>Sunday: 4:30 PM - 9:30 PM</li>
-            </ul>
-          </div>
-
-          <div>
-            <h4 className="font-serif text-xl">Explore</h4>
-            <div className="mt-4 flex flex-col gap-2 text-sm text-[#fafafa]/80">
-              <Link href="#menu">Menu</Link>
-              <Link href="#chef">Chef Story</Link>
-              <Link href="#gallery">Gallery</Link>
-              <Link href="#contact">Contact</Link>
-            </div>
-            <CtaButton label="Reserve Tonight" href="#reservation" className="mt-5" />
+          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 flex-1">
+            {columns.map((col, i) => (
+              <div key={i}>
+                <h4 className="font-semibold text-accent text-lg mb-3">{col.title}</h4>
+                <ul className="space-y-2">
+                  {col.links.map((l, j) => {
+                    const isExternal = /^(https?:|mailto:|tel:)/.test(l.href);
+                    return (
+                      <li key={j}>
+                        {isExternal ? (
+                          <a
+                            href={l.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="hover:text-accent transition-colors text-foreground/80"
+                          >
+                            {l.label}
+                          </a>
+                        ) : (
+                          <Link href={l.href} className="hover:text-accent transition-colors text-foreground/80">
+                            {l.label}
+                          </Link>
+                        )}
+                      </li>
+                    );
+                  })}
+                </ul>
+              </div>
+            ))}
           </div>
         </div>
-      </footer>
-    </AnimatedContent>
-  )
+        <div className="border-t border-border py-6 flex flex-col md:flex-row md:justify-between items-center text-xs text-muted-foreground">
+          <span>{copyright}</span>
+        </div>
+      </div>
+    </footer>
+  );
 }

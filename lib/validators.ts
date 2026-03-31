@@ -1,85 +1,59 @@
 import { z } from "zod";
 
-const phoneRegex = /^[+()\-.\s0-9]{7,20}$/;
-
 export const contactTopics = [
-  "General question",
-  "Private dining",
+  "General Question",
+  "Private Dining",
   "Press",
-  "Dietary accommodations",
+  "Dietary & Allergies",
+  "Reservation Help",
 ] as const;
 
 export const reservationOccasions = [
+  "None",
   "Anniversary",
   "Birthday",
-  "Date night",
-  "Business dinner",
-  "Other",
+  "Date Night",
+  "Business Dinner",
+  "Celebration",
 ] as const;
 
-export const contactSubmissionSchema = z.object({
-  fullName: z
-    .string()
-    .trim()
-    .min(2, "Full name is required.")
-    .max(100, "Full name is too long."),
-  email: z.string().trim().email("A valid email is required."),
-  phone: z
-    .string()
-    .trim()
-    .regex(phoneRegex, "Please enter a valid phone number.")
-    .optional()
-    .or(z.literal("")),
-  topic: z.enum(contactTopics, {
-    errorMap: () => ({ message: "Please select a valid topic." }),
-  }),
-  message: z
-    .string()
-    .trim()
-    .min(10, "Message must be at least 10 characters.")
-    .max(2000, "Message is too long."),
+export const seatingPreferences = [
+  "No preference",
+  "Dining room",
+  "Quieter corner",
+  "Near the bar",
+] as const;
+
+export const reservationTimeSlots = [
+  "5:00pm",
+  "5:30pm",
+  "6:00pm",
+  "6:30pm",
+  "7:00pm",
+  "7:30pm",
+  "8:00pm",
+  "8:30pm",
+  "9:00pm",
+  "9:30pm",
+  "10:00pm",
+] as const;
+
+export const contactSchema = z.object({
+  fullName: z.string().trim().min(2).max(100),
+  email: z.string().trim().email().max(254),
+  phone: z.string().trim().min(7).max(30).optional(),
+  topic: z.enum(contactTopics),
+  message: z.string().trim().min(10).max(2000),
 });
 
-export const reservationSubmissionSchema = z.object({
-  fullName: z
-    .string()
-    .trim()
-    .min(2, "Full name is required.")
-    .max(100, "Full name is too long."),
-  email: z.string().trim().email("A valid email is required."),
-  phone: z
-    .string()
-    .trim()
-    .regex(phoneRegex, "Please enter a valid phone number."),
-  partySize: z
-    .number({
-      invalid_type_error: "Party size must be a number.",
-      required_error: "Party size is required.",
-    })
-    .int("Party size must be a whole number.")
-    .min(1, "Party size must be at least 1.")
-    .max(20, "For parties above 20, contact us directly."),
-  date: z
-    .string()
-    .trim()
-    .regex(/^\d{4}-\d{2}-\d{2}$/, "Date must be in YYYY-MM-DD format."),
-  time: z
-    .string()
-    .trim()
-    .regex(/^\d{2}:\d{2}$/, "Time must be in HH:MM format."),
-  occasion: z
-    .enum(reservationOccasions, {
-      errorMap: () => ({ message: "Please select a valid occasion." }),
-    })
-    .optional(),
-  notes: z
-    .string()
-    .trim()
-    .max(1000, "Notes are too long.")
-    .optional(),
+export const reservationSchema = z.object({
+  fullName: z.string().trim().min(2).max(100),
+  email: z.string().trim().email().max(254),
+  phone: z.string().trim().min(7).max(30),
+  partySize: z.number().int().min(1).max(8),
+  date: z.string().date(),
+  time: z.enum(reservationTimeSlots),
+  occasion: z.enum(reservationOccasions),
+  dietaryNotes: z.string().trim().max(1000).optional(),
+  seatingPreference: z.enum(seatingPreferences).optional(),
 });
-
-export type ContactSubmissionInput = z.infer<typeof contactSubmissionSchema>;
-export type ReservationSubmissionInput = z.infer<
-  typeof reservationSubmissionSchema
->;

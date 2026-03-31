@@ -19,19 +19,19 @@ interface ContactFormProps {
 }
 
 export default function ContactForm({
-  headline = 'Reserve Your Table',
-  subheadline = 'Share your preferred date, time, and party size. We’ll confirm your reservation shortly.',
+  headline = 'Plan Your Reservation',
+  subheadline = 'Share your preferred date, party size, and occasion. Our team will confirm availability shortly.',
   contactInfo = [
     { icon: '📍', label: 'Address', value: '128 Ember Lane, Downtown District' },
-    { icon: '📞', label: 'Phone', value: '+1 (555) 210-8899' },
-    { icon: '⏰', label: 'Hours', value: 'Mon–Sun: 5:00 PM – 11:00 PM' },
+    { icon: '📞', label: 'Reservations', value: '+1 (555) 867-1942' },
+    { icon: '🕰️', label: 'Hours', value: 'Tue–Sun: 5:00 PM – 11:00 PM' },
   ],
 }: Partial<ContactFormProps>) {
   return (
     <section className="py-20 md:py-28 bg-muted">
       <div className="container mx-auto max-w-7xl px-4 animate-fade-in-up">
         <div className="mx-auto max-w-2xl text-center">
-          <h2 className="font-serif text-3xl font-bold tracking-tight text-foreground md:text-4xl">{headline}</h2>
+          <h2 className="text-3xl font-bold tracking-tight text-foreground md:text-4xl">{headline}</h2>
           {subheadline && <p className="mt-4 text-lg text-muted-foreground">{subheadline}</p>}
         </div>
         <div className="mt-12 grid gap-8 md:grid-cols-2">
@@ -48,16 +48,26 @@ export default function ContactForm({
                     <Input id="email" type="email" placeholder="your@email.com" />
                   </div>
                 </div>
+                <div className="grid gap-4 sm:grid-cols-2">
+                  <div className="space-y-2">
+                    <Label htmlFor="date">Preferred Date</Label>
+                    <Input id="date" type="date" />
+                  </div>
+                  <div className="space-y-2">
+                    <Label htmlFor="guests">Party Size</Label>
+                    <Input id="guests" type="number" min={1} placeholder="2" />
+                  </div>
+                </div>
                 <div className="space-y-2">
-                  <Label htmlFor="subject">Reservation Details</Label>
-                  <Input id="subject" placeholder="Date, time, and party size" />
+                  <Label htmlFor="subject">Occasion</Label>
+                  <Input id="subject" placeholder="Anniversary, birthday, business dinner..." />
                 </div>
                 <div className="space-y-2">
                   <Label htmlFor="message">Special Requests</Label>
-                  <Textarea id="message" placeholder="Dietary preferences, occasion, seating request..." rows={5} />
+                  <Textarea id="message" placeholder="Dietary needs, seating preference, celebration notes..." rows={5} />
                 </div>
                 <Button type="submit" className="w-full transition-all duration-200 hover:scale-105">
-                  Send Reservation Request
+                  Request Reservation
                 </Button>
               </form>
             </CardContent>

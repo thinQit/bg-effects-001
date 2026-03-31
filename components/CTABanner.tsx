@@ -12,8 +12,8 @@ interface CTABannerProps {
 }
 
 export default function CTABanner({
-  headline = 'Reserve your table for an unforgettable evening',
-  description = 'Experience warm hospitality, chef-crafted dishes, and candlelit ambiance tonight.',
+  headline = 'Reserve Your Table Tonight',
+  description = 'Experience candlelit dining, seasonal tasting menus, and attentive service in an intimate setting.',
   ctaLabel = 'Book a Table',
   ctaHref = '#reservation',
   secondaryCtaLabel = 'View Menu',
@@ -22,7 +22,7 @@ export default function CTABanner({
   return (
     <section className="bg-primary py-16 md:py-20">
       <div className="container mx-auto max-w-4xl px-4 text-center animate-fade-in-up">
-        <h2 className="font-serif text-3xl font-bold text-primary-foreground md:text-4xl">{headline}</h2>
+        <h2 className="text-3xl font-bold text-primary-foreground md:text-4xl">{headline}</h2>
         {description && <p className="mt-4 text-lg text-primary-foreground/80">{description}</p>}
         <div className="mt-8 flex flex-col items-center justify-center gap-4 sm:flex-row">
           <Button size="lg" variant="secondary" className="px-8 transition-all duration-200 hover:scale-105" asChild>

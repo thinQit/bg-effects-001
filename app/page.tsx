@@ -2,99 +2,85 @@ export const dynamic = 'force-dynamic';
 
 import { AnimatedContent } from "@/components/ui/effects/animated-content";
 import ReactBitsHeroAurora from "@/components/ReactBitsHeroAurora";
-import SectionContainer from "@/components/SectionContainer";
+import Section from "@/components/Section";
+import GoldDivider from "@/components/GoldDivider";
 import MenuTabs from "@/components/MenuTabs";
-import ReservationCtaBand from "@/components/ReservationCtaBand";
+import ReservationCTA from "@/components/ReservationCTA";
 import ChefStorySplit from "@/components/ChefStorySplit";
 import PhotoGalleryMasonry from "@/components/PhotoGalleryMasonry";
 import TestimonialsAnimated from "@/components/TestimonialsAnimated";
-import LocationMapCard from "@/components/LocationMapCard";
+import LocationMapEmbed from "@/components/LocationMapEmbed";
 
 export default function HomePage() {
   return (
-    <main className="bg-background text-foreground">
-      <section className="relative h-screen overflow-hidden">
-        <div className="absolute inset-0 z-0">
-          <ReactBitsHeroAurora
-            headline="A candlelit osteria where every course glows."
-            subheadline="Osteria Notte is a premium Italian dining room in the heart of the city—handmade pasta, live-fire secondi, and a cellar curated for long nights."
-            primaryCta={{ label: "Reserve a Table", href: "/reservations" }}
-            secondaryCta={{ label: "Explore the Menu", href: "/menu" }}
-            imageSrc="https://res.cloudinary.com/dwc294mzm/image/upload/c_fill,w_1920,h_1080,g_auto,q_auto:best,f_auto/v1771577098/site-images/restaurant/11490352.jpg"
-          />
-        </div>
-      </section>
+    <div className="bg-background text-foreground">
+      <AnimatedContent className="animate-fade-in-up">
+        <ReactBitsHeroAurora />
+      </AnimatedContent>
 
-      <AnimatedContent>
-        <SectionContainer className="py-20 md:py-28 bg-muted animate-fade-in-up">
+      <AnimatedContent className="animate-fade-in-up">
+        <Section className="py-20 md:py-28 bg-muted border-b border-border">
           <MenuTabs />
-        </SectionContainer>
+        </Section>
       </AnimatedContent>
 
-      <AnimatedContent>
-        <SectionContainer className="py-20 md:py-28 bg-background animate-fade-in-up">
-          <ReservationCtaBand />
-        </SectionContainer>
+      <AnimatedContent className="animate-fade-in-up">
+        <Section className="py-20 md:py-28 bg-background border-b border-border">
+          <GoldDivider />
+          <ReservationCTA />
+        </Section>
       </AnimatedContent>
 
-      <AnimatedContent>
-        <SectionContainer className="py-20 md:py-28 bg-muted animate-fade-in-up">
+      <AnimatedContent className="animate-fade-in-up">
+        <Section className="py-20 md:py-28 bg-muted border-b border-border">
           <ChefStorySplit />
-        </SectionContainer>
+        </Section>
       </AnimatedContent>
 
-      <AnimatedContent>
-        <SectionContainer className="py-20 md:py-28 bg-background animate-fade-in-up">
-          <PhotoGalleryMasonry
-            headline="A room made for long nights."
-            subheadline="Warm light, dark wood, and the quiet theater of an open pasta station."
-            images={[
-              { url: "https://res.cloudinary.com/dwc294mzm/image/upload/c_fill,w_1600,h_900,g_auto,q_auto:best,f_auto/v1771577090/site-images/restaurant/11368919.jpg", alt: "Candlelit dining room" },
-              { url: "https://res.cloudinary.com/dwc294mzm/image/upload/c_fill,w_1600,h_900,g_auto,q_auto:best,f_auto/v1771577084/site-images/restaurant/10918168.jpg", alt: "Fresh pasta station" },
-              { url: "https://res.cloudinary.com/dwc294mzm/image/upload/c_fill,w_1600,h_900,g_auto,q_auto:best,f_auto/v1771577102/site-images/restaurant/12387873.jpg", alt: "Plated branzino" },
-              { url: "https://res.cloudinary.com/dwc294mzm/image/upload/c_fill,w_1600,h_900,g_auto,q_auto:best,f_auto/v1771577061/site-images/restaurant/10375821.jpg", alt: "Wine wall" },
-              { url: "https://res.cloudinary.com/dwc294mzm/image/upload/c_fill,w_1600,h_900,g_auto,q_auto:best,f_auto/v1771577086/site-images/restaurant/10520478.jpg", alt: "Dessert course" },
-              { url: "https://res.cloudinary.com/dwc294mzm/image/upload/c_fill,w_1600,h_900,g_auto,q_auto:best,f_auto/v1771577093/site-images/restaurant/1224789.jpg", alt: "Chef counter" },
-            ]}
-          />
-        </SectionContainer>
+      <AnimatedContent className="animate-fade-in-up">
+        <Section className="py-20 md:py-28 bg-background border-b border-border">
+          <PhotoGalleryMasonry />
+        </Section>
       </AnimatedContent>
 
-      <AnimatedContent>
-        <SectionContainer className="py-20 md:py-28 bg-muted animate-fade-in-up">
+      <AnimatedContent className="animate-fade-in-up">
+        <Section className="py-20 md:py-28 bg-muted border-b border-border">
           <TestimonialsAnimated
-            title="Guests who stayed for dessert—and another glass."
-            subtitle="A few words from regulars, travelers, and first dates that turned into anniversaries."
+            title="Guests linger for a reason."
+            subtitle="A few words from diners who came for dinner—and stayed for the night."
             autoplay
             testimonials={[
               {
-                quote: "The room feels like a film—dark, warm, and intimate. The cacio e pepe was flawless, and the sommelier nailed the pairing.",
-                name: "Marina K.",
-                designation: "SoHo",
-                src: "https://res.cloudinary.com/dwc294mzm/image/upload/c_fill,w_400,h_400,g_face,q_auto:best,f_auto/v1771577370/site-images/team-people/1181405.jpg",
+                quote:
+                  "The cacio e pepe finished tableside is pure theater—silky, peppery, perfect. The room feels like a film scene.",
+                name: "Maya R.",
+                designation: "Google",
+                src: "https://res.cloudinary.com/dwc294mzm/image/upload/c_fill,w_400,h_400,g_face,q_auto:best,f_auto/v1771577351/site-images/team-people/12903244.jpg",
               },
               {
-                quote: "Tagliatelle al ragù tasted like Bologna. Deep, silky, and not heavy. We came for a birthday and ended up planning our next visit.",
-                name: "Daniel R.",
-                designation: "West Village",
-                src: "https://res.cloudinary.com/dwc294mzm/image/upload/c_fill,w_400,h_400,g_face,q_auto:best,f_auto/v1771577327/site-images/team-people/12899112.jpg",
+                quote:
+                  "Warm service, serious wine list, and a branzino that tasted like the coast. We celebrated an anniversary and they made it effortless.",
+                name: "Daniel K.",
+                designation: "OpenTable",
+                src: "https://res.cloudinary.com/dwc294mzm/image/upload/c_fill,w_400,h_400,g_face,q_auto:best,f_auto/v1771577358/site-images/team-people/1181401.jpg",
               },
               {
-                quote: "Best branzino I’ve had in the city—perfectly roasted. Service was attentive without hovering. Dessert is non-negotiable.",
-                name: "Aisha S.",
-                designation: "Tribeca",
-                src: "https://res.cloudinary.com/dwc294mzm/image/upload/c_fill,w_400,h_400,g_face,q_auto:best,f_auto/v1771577370/site-images/team-people/10375912.jpg",
+                quote:
+                  "Every plate was balanced and elegant. The tiramisu is the best I’ve had outside of Italy—no contest.",
+                name: "Sofia L.",
+                designation: "Resy",
+                src: "https://res.cloudinary.com/dwc294mzm/image/upload/c_fill,w_400,h_400,g_face,q_auto:best,f_auto/v1771577321/site-images/team-people/1181622.jpg",
               },
             ]}
           />
-        </SectionContainer>
+        </Section>
       </AnimatedContent>
 
-      <AnimatedContent>
-        <SectionContainer className="py-20 md:py-28 bg-background animate-fade-in-up">
-          <LocationMapCard />
-        </SectionContainer>
+      <AnimatedContent className="animate-fade-in-up">
+        <Section className="py-20 md:py-28 bg-background">
+          <LocationMapEmbed />
+        </Section>
       </AnimatedContent>
-    </main>
+    </div>
   );
 }

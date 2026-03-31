@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
-import "./globals.css";
 import { Playfair_Display, Lato } from "next/font/google";
+import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import GrainOverlay from "@/components/GrainOverlay";
-import { ScrollProgressBar } from "@/components/ui/effects/scroll-progress-bar";
 import { SmoothScroll } from "@/components/ui/effects/smooth-scroll";
+import { ScrollProgressBar } from "@/components/ui/effects/scroll-progress-bar";
 
 const playfair = Playfair_Display({
   subsets: ["latin"],
@@ -22,7 +21,7 @@ const lato = Lato({
 export const metadata: Metadata = {
   title: "Osteria Notte | Premium Italian Restaurant in New York",
   description:
-    "Candlelit premium Italian dining in the heart of the Village. Handmade pasta, live-fire secondi, and a sommelier-led wine list. Reserve your table at Osteria Notte.",
+    "Osteria Notte is a candlelit premium Italian restaurant in New York serving handmade pasta, seasonal wood-fired dishes, and a sommelier-curated wine list. Reserve your table tonight.",
 };
 
 export default function RootLayout({
@@ -30,51 +29,52 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en" className={`${playfair.variable} ${lato.variable}`}>
-      <body className="bg-background text-foreground font-[var(--font-body)]">
-        <GrainOverlay />
+      <body className="bg-background text-foreground antialiased">
+        <div className="fixed inset-0 pointer-events-none z-[60] film-grain opacity-20" />
         <Navbar
           logo="Osteria Notte"
           navItems={[
             { label: "Home", href: "/" },
             { label: "Menu", href: "/menu" },
+            { label: "Reservations", href: "/reservations" },
             { label: "About", href: "/about" },
             { label: "Gallery", href: "/gallery" },
             { label: "Private Dining", href: "/private-dining" },
-            { label: "Reservations", href: "/reservations" },
             { label: "Contact", href: "/contact" },
           ]}
-          ctaLabel="Reserve"
+          ctaLabel="Reserve a Table"
           ctaHref="/reservations"
         />
-        <ScrollProgressBar />
-        <SmoothScroll>{children}</SmoothScroll>
+        <SmoothScroll>
+          <ScrollProgressBar />
+          <main>{children}</main>
+        </SmoothScroll>
         <Footer
           brand="Osteria Notte"
-          description="Premium Italian dining—candlelit, seasonal, unforgettable."
+          description="Premium Italian dining in a candlelit room—crafted for nights worth remembering."
           columns={[
+            {
+              title: "Navigate",
+              links: [
+                { label: "Menu", href: "/menu" },
+                { label: "Reservations", href: "/reservations" },
+                { label: "About", href: "/about" },
+                { label: "Gallery", href: "/gallery" },
+              ],
+            },
             {
               title: "Visit",
               links: [
-                { label: "214 Via Luna, New York, NY 10012", href: "/contact" },
-                { label: "Tue–Sun 5:00–11:00 PM", href: "/contact" },
+                { label: "128 W 21st St, New York, NY 10011", href: "/contact" },
                 { label: "(212) 555-0198", href: "tel:+12125550198" },
+                { label: "hello@osterianotte.com", href: "mailto:hello@osterianotte.com" },
               ],
             },
             {
-              title: "Explore",
+              title: "Social",
               links: [
-                { label: "Menu", href: "/menu" },
-                { label: "Private Dining", href: "/private-dining" },
-                { label: "Gallery", href: "/gallery" },
-                { label: "About", href: "/about" },
-              ],
-            },
-            {
-              title: "Connect",
-              links: [
-                { label: "reservations@osterianotte.com", href: "mailto:reservations@osterianotte.com" },
-                { label: "press@osterianotte.com", href: "mailto:press@osterianotte.com" },
-                { label: "Instagram: @osterianotte", href: "https://instagram.com/osterianotte" },
+                { label: "Instagram", href: "https://instagram.com/osterianotte" },
+                { label: "Facebook", href: "https://facebook.com/osterianotte" },
               ],
             },
           ]}
